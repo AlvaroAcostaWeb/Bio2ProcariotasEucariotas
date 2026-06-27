@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Quiz: Células Procariotas y Eucariotas</title>
+<style>
+body { font-family: Arial; text-align:center; background: linear-gradient(45deg,#6a11cb,#2575fc,#ff6a00); color:white; }
+.caja { background:white; color:black; padding:20px; border-radius:15px; max-width:600px; margin:40px auto; }
+h1 { margin-bottom:10px; }
+button { display:block; margin:10px auto; padding:12px; border:none; border-radius:10px; width:85%; cursor:pointer; font-weight:bold; }
+.correcta { background:green; color:white }
+.incorrecta { background:red; color:white }
+</style>
+</head>
+<body>
+<div class="caja">
+<h1>🧬 Quiz: Células Procariotas vs Eucariotas</h1>
+<h2 id="pregunta"></h2>
+<p id="tiempo"></p>
+<div id="opciones"></div>
+<p id="explicacion"></p>
+</div>
+
+<script>
+const preguntas = [
+{p:"¿Cuál es la diferencia más importante entre células procariotas y eucariotas?",o:["El tamaño","La presencia de núcleo","El color"],c:"La presencia de núcleo",e:"Las eucariotas tienen núcleo definido; las procariotas no."},
+{p:"¿Dónde se encuentra el ADN en una célula procariota?",o:["Dentro de un núcleo","En el nucleoide","En la mitocondria"],c:"En el nucleoide",e:"El ADN está libre en el citoplasma en una región llamada nucleoide."},
+{p:"¿Qué tipo de células poseen organelos membranosos?",o:["Procariotas","Eucariotas","Ninguna"],c:"Eucariotas",e:"Poseen estructuras como mitocondrias y aparato de Golgi."},
+{p:"¿Qué tipo de células son generalmente más grandes?",o:["Procariotas","Eucariotas","Ambas iguales"],c:"Eucariotas",e:"Tienen mayor tamaño y complejidad."},
+{p:"Las bacterias pertenecen a células...",o:["Eucariotas","Procariotas","Vegetales"],c:"Procariotas",e:"Son organismos sin núcleo definido."},
+{p:"¿Cómo se reproducen principalmente las células procariotas?",o:["Mitosis","Meiosis","Fisión binaria"],c:"Fisión binaria",e:"Se dividen de forma simple y rápida."},
+{p:"¿Cómo está organizado el ADN en células eucariotas?",o:["Disperso","Circular","En cromosomas"],c:"En cromosomas",e:"Se encuentra dentro del núcleo organizado en cromosomas."},
+{p:"¿Qué estructura protege y da forma a muchas procariotas?",o:["Membrana nuclear","Pared celular","Vacuola"],c:"Pared celular",e:"Les da rigidez y protección."},
+{p:"¿Qué tipo de células forman organismos multicelulares complejos?",o:["Procariotas","Eucariotas","Ambas"],c:"Eucariotas",e:"Solo ellas forman tejidos y órganos."},
+{p:"¿Dónde ocurren la mayoría de reacciones en procariotas?",o:["Núcleo","Citoplasma","Cloroplasto"],c:"Citoplasma",e:"No poseen organelos especializados."},
+{p:"¿Qué organelo produce energía en eucariotas?",o:["Núcleo","Mitocondria","Ribosoma"],c:"Mitocondria",e:"Genera ATP mediante respiración celular."},
+{p:"¿Qué tipo celular es estructuralmente más simple?",o:["Eucariotas","Procariotas","Ambas"],c:"Procariotas",e:"Tienen menor complejidad interna."},
+{p:"¿Qué células carecen de núcleo verdadero?",o:["Eucariotas","Procariotas","Animales"],c:"Procariotas",e:"Su ADN no está envuelto por membrana."},
+{p:"¿Qué tipo celular tiene compartimentos internos?",o:["Procariota","Eucariota","Ninguna"],c:"Eucariota",e:"Posee organelos delimitados por membranas."},
+{p:"¿Qué tipo de células aparecieron primero en la evolución?",o:["Eucariotas","Procariotas","Ambas"],c:"Procariotas",e:"Son las más antiguas."},
+{p:"¿Qué estructura permite el movimiento en procariotas?",o:["Flagelo","Núcleo","Vacuola"],c:"Flagelo",e:"Funciona como motor celular."},
+{p:"¿Qué tienen en común todas las células?",o:["ADN","Núcleo","Mitocondria"],c:"ADN",e:"Es el material genético universal."},
+{p:"¿Qué tipo celular presenta mayor complejidad?",o:["Procariotas","Eucariotas","Virus"],c:"Eucariotas",e:"Poseen organización interna avanzada."},
+{p:"¿Qué tipo de célula tiene ribosomas más grandes?",o:["Procariotas","Eucariotas","Iguales"],c:"Eucariotas",e:"Están adaptados a mayor complejidad."},
+{p:"¿Cuál es un ejemplo de célula eucariota?",o:["Bacteria","Célula animal","Arquea"],c:"Célula animal",e:"Tiene núcleo y organelos."}
+];
+
+let i=0, tiempo=10, fase="jugar";
+
+function cargar(){
+let p=preguntas[i];
+document.getElementById("pregunta").innerText=p.p;
+document.getElementById("explicacion").innerText="";
+let div=document.getElementById("opciones"); div.innerHTML="";
+p.o.forEach(op=>{
+let b=document.createElement("button");
+b.innerText=op;
+b.onclick=()=>elegir(op);
+div.appendChild(b);
+});
+}
+
+function elegir(op){
+if(fase!="jugar")return;
+fase="respuesta";
+let p=preguntas[i];
+document.querySelectorAll("button").forEach(b=>{
+if(b.innerText===p.c)b.className="correcta";
+if(b.innerText===op && op!==p.c)b.className="incorrecta";
+});
+document.getElementById("explicacion").innerText="✅ "+p.c+" — "+p.e;
+tiempo=8;
+}
+
+setInterval(()=>{
+document.getElementById("tiempo").innerText="⏱ "+tiempo+" s";
+if(tiempo==0){
+if(fase=="jugar")elegir("");
+else{ i=(i+1)%preguntas.length; fase="jugar"; cargar(); }
+tiempo=10;
+}
+tiempo--;
+},1000);
+
+cargar();
+</script>
+</body>
+</html>
